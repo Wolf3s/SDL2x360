@@ -226,7 +226,7 @@
       <BufferSecurityCheck>false</BufferSecurityCheck>
       <PrecompiledHeaderOutputFile>$(OutDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <PreprocessorDefinitions>NDEBUG;_XBOX;_LIB;LOAD_BMP;LOAD_GIF;LOAD_JPG;LOAD_PNG;LOAD_PNM;LOAD_TIF;LOAD_XCF;LOAD_XPM;LOAD_XV;LOAD_XXX</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NDEBUG;_XBOX;_LIB;LOAD_BMP;LOAD_GIF;LOAD_JPG;LOAD_PNG;LOAD_PNM;LOAD_TIF;LOAD_XCF;LOAD_XPM;LOAD_XV;LOAD_XXX;USE_STBIMAGE</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>$(SolutionDir)/SDL2x360/include;$(SolutionDir)/SDL2x360_image/include;$(SolutionDir)/SDL2x360_image/external/jpeg;$(SolutionDir)/SDL2x360_image/external/libpng;$(SolutionDir)/SDL2x360_image/external/libtiff/libtiff;$(SolutionDir)/SDL2x360_image/external/libtiff/libtiff/xbox360;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CompileAs>Default</CompileAs>
     </ClCompile>
