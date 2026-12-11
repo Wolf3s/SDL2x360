@@ -25,6 +25,20 @@
 
 #if SDL_VIDEO_RENDER_D3D
 
+#ifdef __XBOX_360__
+/* Xenos has no fixed function pipeline, so shaders are required to draw anything.
+   SDL's XYZ|DIFFUSE|TEX1 matches POSITION/COLOR0/TEXCOORD0. */
+#include "gl_shaders360.h"
+static D3DXMATRIX g_x360_proj;
+
+/* D3DXMatrixIdentity is not in the libraries this links against. */
+static void x360_identity(D3DXMATRIX *m)
+{
+    SDL_memset(m, 0, sizeof(*m));
+    m->m[0][0] = m->m[1][1] = m->m[2][2] = m->m[3][3] = 1.0f;
+}
+#endif
+
 #include "../../core/xbox360/SDL_xbox360.h"
 
 #include "SDL_hints.h"
@@ -186,17 +200,35 @@ static int D3D_SetError(const char *prefix, HRESULT result)
 static D3DFORMAT PixelFormatToD3DFMT(Uint32 format)
 {
     switch (format) {
+#ifdef __XBOX_360__
+    /* Textures are tiled by default; UpdateTexture writes linear data, so use the
+       LIN_ formats. Only for sampled textures -- the back buffer stays tiled. */
+    case SDL_PIXELFORMAT_RGB565:
+        return D3DFMT_LIN_R5G6B5;
+    case SDL_PIXELFORMAT_RGB888:
+        return D3DFMT_LIN_X8R8G8B8;
+    case SDL_PIXELFORMAT_ARGB8888:
+        return D3DFMT_LIN_A8R8G8B8;
+#else
     case SDL_PIXELFORMAT_RGB565:
         return D3DFMT_R5G6B5;
     case SDL_PIXELFORMAT_RGB888:
         return D3DFMT_X8R8G8B8;
     case SDL_PIXELFORMAT_ARGB8888:
         return D3DFMT_A8R8G8B8;
+#endif
     case SDL_PIXELFORMAT_YV12:
     case SDL_PIXELFORMAT_IYUV:
     case SDL_PIXELFORMAT_NV12:
     case SDL_PIXELFORMAT_NV21:
+#ifdef __XBOX_360__
+        /* Linear, like every other sampled texture above: a plain L8 here is
+           tiled, and uploading linear rows into it is what makes the picture
+           come out in shuffled blocks. */
+        return D3DFMT_LIN_L8;
+#else
         return D3DFMT_L8;
+#endif
     default:
         return D3DFMT_UNKNOWN;
     }
@@ -437,11 +469,23 @@ static int D3D_CreateStagingTexture(IDirect3DDevice9 *device, D3D_TextureRep *te
     HRESULT result;
 
     if (!texture->staging) {
+#ifdef __XBOX_360__
+        /* Unified memory and no UpdateTexture on this console, so a separate
+           SYSTEMMEM staging surface can never reach the GPU. Alias staging to the
+           real texture so a lock writes into the surface that gets sampled. */
+        if (!texture->texture) {
+            return SDL_SetError("staging requested before the texture exists");
+        }
+        IDirect3DTexture9_AddRef(texture->texture);   /* staging holds its own reference */
+        texture->staging = texture->texture;
+        return 0;
+#else
         result = IDirect3DDevice9_CreateTexture(device, texture->w, texture->h, 1, 0,
                                                 texture->d3dfmt, D3DPOOL_SYSTEMMEM, &texture->staging, NULL);
         if (FAILED(result)) {
             return D3D_SetError("CreateTexture(D3DPOOL_SYSTEMMEM)", result);
         }
+#endif
     }
     return 0;
 }
@@ -914,6 +958,37 @@ static int BindTextureRep(IDirect3DDevice9 *device, D3D_TextureRep *texture, DWO
     if (FAILED(result)) {
         return D3D_SetError("SetTexture()", result);
     }
+
+#ifdef __XBOX_360__
+    /* And set the fetch constant directly, because SetTexture does not arrive
+     * intact under this toolchain.
+     *
+     * D3DDevice_SetTexture_Inline works out which fetch constants a binding
+     * dirties and passes that to the library as a UINT64:
+     *
+     *     UINT64 pendingMask3 = D3DTAG_MASKENCODE(...);
+     *     D3DDevice_SetTexture(pDevice, Sampler, pTexture, pendingMask3);
+     *
+     * OXDK360's llvm/README.md lists 64-bit integer arguments as a known gap
+     * in the Xenon ABI patch: clang splits a long long into two 32-bit halves
+     * across two argument slots, where the XDK's own compiler passes one
+     * 64-bit register. So the mask the library receives is not the mask that
+     * was computed, the fetch constant is never marked dirty, and the GPU goes
+     * on sampling whatever it had -- which is why every texture on screen was
+     * the same one however correctly each was created, uploaded and bound.
+     *
+     * SetTextureFetchConstant takes a UINT and a pointer and nothing else, so
+     * it crosses the boundary intact. SetTexture above is left in place to
+     * keep D3D's own bookkeeping straight; this is what actually reaches the
+     * hardware.
+     *
+     * The same gap applies to SetStreamSource, SetVertexShaderConstantFN and
+     * SetPixelShaderConstantFN, which take the same kind of mask. Fixing it
+     * properly belongs in OXDK360, not here. */
+    IDirect3DDevice9_SetTextureFetchConstant(
+        device, GPU_CONVERT_D3D_TO_HARDWARE_TEXTUREFETCHCONSTANT(sampler),
+        (IDirect3DBaseTexture9 *)texture->texture);
+#endif
     return 0;
 }
 
@@ -1058,6 +1133,18 @@ static int SetDrawState(D3D_RenderData *data, const SDL_RenderCommand *cmd)
         d3dviewport.MaxZ = 1.0f;
         IDirect3DDevice9_SetViewport(data->device, &d3dviewport);
 
+#ifdef __XBOX_360__
+        /* SetTransform does not exist here, so the ortho projection goes to the
+           vertex shader as constants instead. */
+        if (viewport->w && viewport->h) {
+            x360_identity(&g_x360_proj);
+            g_x360_proj.m[0][0] =  2.0f / viewport->w;
+            g_x360_proj.m[1][1] = -2.0f / viewport->h;
+            g_x360_proj.m[3][0] = -1.0f;
+            g_x360_proj.m[3][1] =  1.0f;
+        }
+#endif
+
         /* Set an orthographic projection matrix */
 /*
 		if (viewport->w && viewport->h) {
@@ -1092,6 +1179,29 @@ static int SetDrawState(D3D_RenderData *data, const SDL_RenderCommand *cmd)
         data->drawstate.cliprect_dirty = SDL_FALSE;
     }
 
+
+#ifdef __XBOX_360__
+    /* Bind vertex declaration, pixel shader and projection -- the fixed function
+       calls SDL uses for this do nothing on Xenos. */
+    {
+        GLShaders_Select(texture ? GLPS_MODULATE : GLPS_COLOR_ONLY);
+        GLShaders_Apply(data->device,
+                        D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1,
+                        &g_x360_proj);
+
+        /* GLShaders_Apply ends with a SetPixelShader of its own, which undoes
+           the YUV shader chosen above -- so a YUV texture drew through
+           GLPS_MODULATE, which samples the luma plane alone and modulates it
+           by the vertex colour. That is a correct greyscale picture, which is
+           why it looks like a working renderer rather than a broken one.
+           Rebind ours last. The vertex shader and its constants are still the
+           ones just set, which is what we want; only the pixel stage differs. */
+        if (data->drawstate.shader) {
+            IDirect3DDevice9_SetPixelShader(data->device, data->drawstate.shader);
+        }
+    }
+#endif
+
     return 0;
 }
 
@@ -1102,11 +1212,31 @@ static int D3D_RunCommandQueue(SDL_Renderer *renderer, SDL_RenderCommand *cmd, v
     IDirect3DVertexBuffer9 *vbo = NULL;
     const SDL_bool istarget = renderer->target != NULL;
 
+#ifdef __XBOX_360__
+    /* Draw immediate on this console: no vertex buffer.
+     *
+     * Every renderer on this machine that draws many textures in a frame does
+     * it this way and none of them uses a vertex buffer -- FakeGLX360 for
+     * Quake, XBMC-360's GUI textures, and XBMC-360's font cache, all
+     * SetTexture followed by DrawPrimitiveUP. The SDL2x360 titles that do work
+     * (Chocolate Doom, Doom Retro) draw a single framebuffer texture, so the
+     * batched vertex-buffer path has never had to interleave two textures.
+     *
+     * The buffer it replaces is filled by a plain memcpy into a locked
+     * D3DPOOL_DEFAULT buffer with no DISCARD and no fence, and then cycles
+     * through several buffers "so D3D has some time with the data" -- a
+     * heuristic, not synchronisation. DrawPrimitiveUP copies the vertices into
+     * the command buffer, which is neither racy nor stale. */
+    const SDL_bool useVertexBuffer = SDL_FALSE;
+#else
+    const SDL_bool useVertexBuffer = SDL_TRUE;
+#endif
+
     if (D3D_ActivateRenderer(renderer) < 0) {
         return -1;
     }
 
-    if (vertsize > 0) {
+    if (useVertexBuffer && vertsize > 0) {
         /* upload the new VBO data for this set of commands. */
         vbo = data->vertexBuffers[vboidx];
         if (data->vertexBufferSize[vboidx] < vertsize) {
@@ -1122,10 +1252,11 @@ static int D3D_RunCommandQueue(SDL_Renderer *renderer, SDL_RenderCommand *cmd, v
             data->vertexBuffers[vboidx] = vbo;
             data->vertexBufferSize[vboidx] = vbo ? vertsize : 0;
         }
-
+        /* This was behind #ifdef WIP, so the vertex buffer was never filled and the
+           GPU drew whatever was already in that memory. */
         if (vbo) {
             void *ptr;
-            if (FAILED(IDirect3DVertexBuffer9_Lock(vbo, 0, (UINT)vertsize, &ptr, 0))) {
+            if (FAILED(IDirect3DVertexBuffer9_Lock(vbo, 0, (UINT)vertsize, &ptr, 0 /* no D3DLOCK_DISCARD on this console */))) {
                 vbo = NULL; /* oh well, we'll do immediate mode drawing.  :(  */
             } else {
                 SDL_memcpy(ptr, vertices, vertsize);
@@ -1134,7 +1265,6 @@ static int D3D_RunCommandQueue(SDL_Renderer *renderer, SDL_RenderCommand *cmd, v
                 }
             }
         }
-
         /* cycle through a few VBOs so D3D has some time with the data before we replace it. */
         if (vbo) {
             data->currentVertexBuffer++;
@@ -1356,9 +1486,10 @@ static int D3D_RenderPresent(SDL_Renderer *renderer)
         IDirect3DDevice9_EndScene(data->device);
         data->beginScene = SDL_TRUE;
     }
-    if (result == D3DERR_DEVICENOTRESET) {
-        D3D_Reset(renderer);
-    }
+
+    /* result was read here before being assigned (upstream fills it with
+       TestCooperativeLevel first), so a healthy device could be reset. The
+       device is never lost on this console, so drop the check. */
     result = IDirect3DDevice9_Present(data->device, NULL, NULL, NULL, NULL);
     if (FAILED(result)) {
         return D3D_SetError("Present()", result);
@@ -1435,7 +1566,9 @@ static void D3D_DestroyRenderer(SDL_Renderer *renderer)
         }
         if (data->d3d) {
             IDirect3D9_Release(data->d3d);
+#ifndef __XBOX_360__
             SDL_UnloadObject(data->d3dDLL);
+#endif
         }
         SDL_free(data);
     }
@@ -1624,23 +1757,57 @@ int D3D_CreateRenderer(SDL_Renderer *renderer, SDL_Window *window, Uint32 flags)
     /* Get the adapter for the display that the window is on */
     displayIndex = SDL_GetWindowDisplayIndex(window);
 
+#ifdef __XBOX_360__
+    /* No windowed mode here, and D3DFMT_UNKNOWN is not accepted for a back
+       buffer. These are what a title is set to. */
+    pparams.Windowed                  = FALSE;
+    /* Back buffer must match SDL's window size, or the viewport exceeds the surface. */
+    pparams.BackBufferWidth           = (w > 0) ? w : 1280;
+    pparams.BackBufferHeight          = (h > 0) ? h : 720;
+    pparams.BackBufferFormat          = D3DFMT_X8R8G8B8;
+    pparams.FullScreen_RefreshRateInHz = 0;
+    pparams.EnableAutoDepthStencil    = TRUE;
+    pparams.AutoDepthStencilFormat    = D3DFMT_D24S8;
+
+    /* GetDeviceCaps before device creation is unsupported here; this GPU is always
+       hardware vertex processing. */
+    device_flags = D3DCREATE_HARDWARE_VERTEXPROCESSING;
+#else
     IDirect3D9_GetDeviceCaps(data->d3d, data->adapter, D3DDEVTYPE_HAL, &caps);
 
     device_flags = D3DCREATE_FPU_PRESERVE;
     if (caps.DevCaps & D3DDEVCAPS_HWTRANSFORMANDLIGHT) {
         device_flags |= D3DCREATE_HARDWARE_VERTEXPROCESSING;
     }
+#endif
 
     result = IDirect3D9_CreateDevice(data->d3d, data->adapter,
                                      D3DDEVTYPE_HAL,
                                      pparams.hDeviceWindow,
                                      device_flags,
                                      &pparams, &data->device);
+#ifdef __XBOX_360__
+    GLShaders_Init(data->device);
+    x360_identity(&g_x360_proj);
+#endif
+
+    /* Keep the parameters the device was created with. The clear and viewport
+       paths read data->pparams for the back buffer size; left zeroed, everything
+       was clipped to a 0x0 viewport while every call still returned success. */
+    data->pparams = pparams;
     if (FAILED(result)) {
         D3D_DestroyRenderer(renderer);
         return D3D_SetError("CreateDevice()", result);
     }
   
+#ifdef __XBOX_360__
+    /* One known GPU, and the caps query is not supported the same way here, so
+       use its known limits. */
+    SDL_zero(caps);
+    renderer->info.max_texture_width  = 4096;
+    renderer->info.max_texture_height = 4096;
+    data->enableSeparateAlphaBlend = SDL_TRUE;
+#else
     IDirect3DDevice9_GetDeviceCaps(data->device, &caps);
     renderer->info.max_texture_width = caps.MaxTextureWidth;
     renderer->info.max_texture_height = caps.MaxTextureHeight;
@@ -1648,6 +1815,7 @@ int D3D_CreateRenderer(SDL_Renderer *renderer, SDL_Window *window, Uint32 flags)
     if (caps.PrimitiveMiscCaps & D3DPMISCCAPS_SEPARATEALPHABLEND) {
         data->enableSeparateAlphaBlend = SDL_TRUE;
     }
+#endif
 
     /* Store the default render target */
     IDirect3DDevice9_GetRenderTarget(data->device, 0, &data->defaultRenderTarget);
@@ -1656,12 +1824,30 @@ int D3D_CreateRenderer(SDL_Renderer *renderer, SDL_Window *window, Uint32 flags)
     /* Set up parameters for rendering */
     D3D_InitRenderState(data);
 #if SDL_HAVE_YUV
+    /* MaxSimultaneousTextures describes the fixed-function multitexture
+       pipeline, which Xenos does not have -- it reports 0, and gating on it
+       skips the YUV shaders entirely, so every frame silently goes back to
+       being converted on the CPU. This GPU has 16 texture fetch constants and
+       nothing but shaders; whether the three compile is the only real test. */
+#ifdef __XBOX_360__
+    if (SDL_TRUE) {
+#else
     if (caps.MaxSimultaneousTextures >= 3) {
+#endif
         int i;
         for (i = 0; i < SDL_arraysize(data->shaders); ++i) {
             result = D3D9_CreatePixelShader(data->device, (D3D9_Shader)i, &data->shaders[i]);
             if (FAILED(result)) {
                 D3D_SetError("CreatePixelShader()", result);
+#ifdef __XBOX_360__
+                {
+                    char line[128];
+                    SDL_snprintf(line, sizeof(line),
+                                 "[d3d] YUV shader %d failed, hr 0x%08x\r\n",
+                                 i, (unsigned)result);
+                    OutputDebugStringA(line);
+                }
+#endif
             }
         }
         if (data->shaders[SHADER_YUV_JPEG] && data->shaders[SHADER_YUV_BT601] && data->shaders[SHADER_YUV_BT709]) {

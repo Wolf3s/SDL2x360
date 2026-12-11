@@ -158,6 +158,7 @@ JoyStick_DeviceData *SYS_Joystick; /* array to hold joystick ID values */
 
 #if !defined(__WINRT__)
 
+
 /* Function/thread to scan the system for joysticks. */
 static int SDLCALL SDL_JoystickThread(void *_data)
 {
@@ -307,7 +308,45 @@ void WINDOWS_JoystickDetect(void)
     JoyStick_DeviceData *pCurList = NULL;
 
 #ifdef __XBOX_360__
-    s_bWindowsDeviceChanged = SDL_TRUE;
+    /* The thread that signals this flag is only started for Xbox One and
+       Series, so on the 360 nothing ever sets it: a controller switched on
+       after startup is never found, and one switched off is never noticed.
+       Polling the four XInput slots is what that thread would have done, and
+       an empty slot answers immediately, so do it here instead.
+
+       Only the poll is cheap, though -- the enumeration the flag guards
+       allocates a JoyStick_DeviceData and a name for every device it finds, so
+       setting the flag unconditionally would run that every frame. Compare the
+       set of connected slots against the last one and signal only on a real
+       change, which is the same thing the notification thread would report.
+
+       Four times a second is well inside what a person notices when they power
+       a pad on, and leaves the other 34 frames alone. */
+    {
+        static Uint32 s_lastXInputPoll = 0;
+        static Uint8  s_lastConnected = 0;
+        const Uint32  now = SDL_GetTicks();
+
+        if (XINPUTGETSTATE && SDL_TICKS_PASSED(now, s_lastXInputPoll + 250)) {
+            Uint8 connected = 0;
+            DWORD userid;
+
+            s_lastXInputPoll = now;
+
+            for (userid = 0; userid < XUSER_MAX_COUNT; ++userid) {
+                XINPUT_STATE state;
+
+                if (XINPUTGETSTATE(userid, &state) == ERROR_SUCCESS) {
+                    connected |= (Uint8)(1 << userid);
+                }
+            }
+
+            if (connected != s_lastConnected) {
+                s_lastConnected = connected;
+                s_bWindowsDeviceChanged = SDL_TRUE;
+            }
+        }
+    }
 #endif
 
     /* only enum the devices if the joystick thread told us something changed */
