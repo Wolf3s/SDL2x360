@@ -13,8 +13,7 @@ using [RXDK-libSDL2x with tracker support](https://github.com/Team-Resurgent/RXD
 - SDL2_ttf
 
 # TODO:
-- Port all the examples to Xbox 360
-- Fix crashes on real hardware
+- Migrate to RXDK in Order to Fix bugs.
 
 # Copyright 
 2026 André "Wolf3s" Guilherme 
