@@ -240,7 +240,7 @@ SDL_cond *SDL_CreateCond(void)
         impl = &SDL_cond_impl_cv;
 #else
         {
-            HMODULE kernel32 = GetModuleHandle(TEXT("kernel32.dll"));
+            HMODULE kernel32 = GetModuleHandle("kernel32.dll");
             if (kernel32) {
                 pWakeConditionVariable = (pfnWakeConditionVariable)GetProcAddress(kernel32, "WakeConditionVariable");
                 pWakeAllConditionVariable = (pfnWakeAllConditionVariable)GetProcAddress(kernel32, "WakeAllConditionVariable");

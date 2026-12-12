@@ -61,6 +61,8 @@ XBOX_360_DeleteDevice(SDL_VideoDevice* device)
     SDL_free(device);
 }
 
+/* The renderer only checks that this succeeds and reports the subsystem.
+   There is no HWND on this console; the device is created against the display. */
 static SDL_bool
 XBOX_360_GetWindowWMInfo(_THIS, SDL_Window *window, struct SDL_SysWMinfo *info)
 {
@@ -211,6 +213,11 @@ XBOX_360_VideoInit(_THIS)
         current_mode.refresh_rate = 60;
     }
     else {
+        /* VideoInit runs before any window exists, so this branch decides the
+           desktop mode; leaving it 0x0 gives a 0x0 fullscreen window and a black
+           screen. XGetVideoFlags/XC_VIDEO_FLAGS_* are Original Xbox API and not in
+           the 360 XDK, so report 720p -- 1080p ARGB8888 plus depth is 16.6 MB
+           against 10 MB of EDRAM and CreateDevice returns E_OUTOFMEMORY. */
         current_mode.w = 1280;
         current_mode.h = 720;
         current_mode.refresh_rate = 60;

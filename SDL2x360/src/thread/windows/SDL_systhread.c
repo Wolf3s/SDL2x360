@@ -124,7 +124,7 @@ void SDL_SYS_SetupThread(const char *name)
         static HMODULE kernel32 = NULL;
 
         if (!kernel32) {
-            kernel32 = GetModuleHandle(TEXT("kernel32.dll"));
+            kernel32 = GetModuleHandle("kernel32.dll");
             if (kernel32) {
                 pSetThreadDescription = (pfnSetThreadDescription)GetProcAddress(kernel32, "SetThreadDescription");
             }

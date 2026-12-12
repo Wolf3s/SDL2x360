@@ -96,7 +96,7 @@ static void SDL_SYS_GetPreferredLocales_vista(char *buf, size_t buflen)
 void SDL_SYS_GetPreferredLocales(char *buf, size_t buflen)
 {
     if (!kernel32) {
-        kernel32 = GetModuleHandle(TEXT("kernel32.dll"));
+        kernel32 = GetModuleHandle("kernel32.dll");
         if (kernel32) {
             pGetUserPreferredUILanguages = (pfnGetUserPreferredUILanguages)GetProcAddress(kernel32, "GetUserPreferredUILanguages");
         }

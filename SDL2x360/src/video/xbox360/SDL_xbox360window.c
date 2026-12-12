@@ -44,6 +44,8 @@ XBOX_360_GetDisplayModes(_THIS, SDL_VideoDisplay* display)
     mode.w = VideoMode.dwDisplayWidth;
     mode.h = VideoMode.dwDisplayHeight;
 
+    /* Cap advertised modes at 720p: a 1080p ARGB8888 back buffer plus depth is
+       16.6 MB against 10 MB of EDRAM, so CreateDevice fails with E_OUTOFMEMORY. */
     if (mode.w > 1280 || mode.h > 720) {
         mode.w = 1280;
         mode.h = 720;
@@ -61,6 +63,7 @@ int XBOX_360_SetDisplayMode(_THIS, SDL_VideoDisplay* display, SDL_DisplayMode* m
     g_XboxDesktopMode = *mode;
     return 0;  // pretend success, but state is consistent
 }
+
 
 int XBOX_360_CreateWindow(_THIS, SDL_Window* window)
 {

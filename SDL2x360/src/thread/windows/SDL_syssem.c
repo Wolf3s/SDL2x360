@@ -389,7 +389,7 @@ SDL_sem *SDL_CreateSemaphore(Uint32 initial_value)
              * Microsoft our specific use case is legal and correct:
              * https://github.com/microsoft/STL/pull/593#issuecomment-655799859
              */
-            HMODULE synch120 = GetModuleHandle(TEXT("api-ms-win-core-synch-l1-2-0.dll"));
+            HMODULE synch120 = GetModuleHandle("api-ms-win-core-synch-l1-2-0.dll");
             if (synch120) {
                 /* Try to load required functions provided by Win 8 or newer */
                 pWaitOnAddress = (pfnWaitOnAddress)GetProcAddress(synch120, "WaitOnAddress");

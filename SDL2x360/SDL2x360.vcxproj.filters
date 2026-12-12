@@ -94,11 +94,14 @@
     <Filter Include="src\render\xbox360">
       <UniqueIdentifier>{049b08c8-2f03-4d37-927a-67726aaee983}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\render\xbox360\shaders">
+      <UniqueIdentifier>{872a5798-7153-4092-8ff3-19c6e56a6fe4}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src\loadso">
-      <UniqueIdentifier>{122e0efb-4de5-463c-bdd5-6ce2a1532566}</UniqueIdentifier>
+      <UniqueIdentifier>{5c818da3-95f2-4762-9b3f-1d396fb919d5}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\loadso\dummy">
-      <UniqueIdentifier>{87693a49-f6cc-483d-af16-f22cf1382482}</UniqueIdentifier>
+      <UniqueIdentifier>{fa365738-a358-4528-937b-cc6d88987071}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -687,6 +690,21 @@
     <ClInclude Include="src\render\xbox360\SDL_shaders_d3d.h">
       <Filter>src\render\xbox360</Filter>
     </ClInclude>
+    <ClInclude Include="src\render\xbox360\gl_shaders360.h">
+      <Filter>src\render\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\xbox360\shaders\PsModulate.h">
+      <Filter>src\render\xbox360\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\xbox360\shaders\PsReplace.h">
+      <Filter>src\render\xbox360\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\xbox360\shaders\VsMain.h">
+      <Filter>src\render\xbox360\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\xbox360\shaders\PsColorOnly.h">
+      <Filter>src\render\xbox360\shaders</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="include\SDL_config.h.cmake">
@@ -1039,6 +1057,9 @@
     <ClCompile Include="src\joystick\SDL_steam_virtual_gamepad.c">
       <Filter>src\joystick</Filter>
     </ClCompile>
+    <ClCompile Include="src\joystick\SDL_steam_virtual_gamepad_dummy.c">
+      <Filter>src\joystick</Filter>
+    </ClCompile>
     <ClCompile Include="src\thread\SDL_thread.c">
       <Filter>src\thread</Filter>
     </ClCompile>
@@ -1094,6 +1115,9 @@
       <Filter>src\render\xbox360</Filter>
     </ClCompile>
     <ClCompile Include="src\render\xbox360\SDL_shaders_d3d.c">
+      <Filter>src\render\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\xbox360\gl_shaders360.cpp">
       <Filter>src\render\xbox360</Filter>
     </ClCompile>
     <ClCompile Include="src\loadso\dummy\SDL_sysloadso.c">

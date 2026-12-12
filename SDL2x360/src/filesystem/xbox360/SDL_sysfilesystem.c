@@ -28,6 +28,11 @@
 #include "../../core/xbox/SDL_xbox.h"
 #include "SDL_filesystem.h"
 
+/* These return a string the caller releases with SDL_free, so they must be
+   heap allocated -- returning a local array handed out a dangling stack pointer
+   and freeing it corrupted the heap. "D:\" is also the Original Xbox DVD
+   device; on the 360 the title's files are under "game:\". */
+
 char*
 SDL_GetBasePath(void)
 {
@@ -39,6 +44,8 @@ SDL_GetPrefPath(const char* org, const char* app)
 {
 	(void) org;
 	(void) app;
+	/* No per-user profile directory; the title's own directory is writable
+	   when launched from the hard drive. */
 	return SDL_strdup("game:\\");
 }
 
