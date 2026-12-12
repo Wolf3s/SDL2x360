@@ -1,5 +1,5 @@
 # SDL2x360
-A working in progress port of the SDL2 Port for XBOX 360
+A SDL2 Port for XBOX 360
 using [RXDK-libSDL2x with tracker support](https://github.com/Team-Resurgent/RXDK-SDL2x/tree/tracker_support) as base
 
 # Contact:
@@ -13,7 +13,7 @@ using [RXDK-libSDL2x with tracker support](https://github.com/Team-Resurgent/RXD
 - SDL2_ttf
 
 # TODO:
-- Migrate to RXDK in Order to Fix bugs.
+- Migrate to RXDK-360.
 
 # Copyright 
 2026 André "Wolf3s" Guilherme 
