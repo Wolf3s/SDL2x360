@@ -26,9 +26,6 @@
 #include "../../core/xbox/SDL_xbox.h"
 #include "../SDL_sysvideo.h"
 
-#include "SDL_xbox360events.h"
-#include "SDL_xboxkeyboard.h"
-#include "SDL_xboxmouse.h"
 #include "SDL_xbox360window.h"
 #include "SDL_events.h"
 #ifndef _XBOX
@@ -41,12 +38,6 @@ typedef struct SDL_VideoData
 } SDL_VideoData;
 
 extern SDL_bool D3D_LoadDLL(/*void **pD3DDLL,*/ IDirect3D9** pDirect3D9Interface);
-
-// TODO: Not used atm
-SDL_bool XBOX_HasScreenKeyboardSupport(_THIS);
-void XBOX_ShowScreenKeyboard(_THIS, SDL_Window* window);
-void XBOX_HideScreenKeyboard(_THIS, SDL_Window* window);
-SDL_bool XBOX_IsScreenKeyboardShown(_THIS, SDL_Window* window);
 
 #endif /* SDL_xboxvideo_h_ */
 

@@ -2,106 +2,133 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="include">
-      <UniqueIdentifier>{0a45b119-ebcc-46e6-b921-777f75dabead}</UniqueIdentifier>
+      <UniqueIdentifier>{f57793c5-e23d-4969-b379-7c2825cdd5b9}</UniqueIdentifier>
     </Filter>
     <Filter Include="src">
-      <UniqueIdentifier>{8c208ec3-d5c3-4145-8c03-efa9fd667210}</UniqueIdentifier>
+      <UniqueIdentifier>{a75cc8ae-4f16-4493-8bb7-760904e97589}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\atomic">
-      <UniqueIdentifier>{bf6952f8-461c-4654-9ba9-597b3b90630c}</UniqueIdentifier>
+      <UniqueIdentifier>{4ccf22a7-debb-4f0e-a6c0-7ff037bbefba}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\audio">
-      <UniqueIdentifier>{e19bd4d2-2719-4239-8288-b20146cbcebc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\cpuinfo">
-      <UniqueIdentifier>{7c1c81c0-9614-4508-a26e-8b14e2e56e03}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\core">
-      <UniqueIdentifier>{30b31dce-c772-4c8c-8647-048b887b7ac4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\core\xbox360">
-      <UniqueIdentifier>{2e252714-fca8-421c-9320-4d3f9efe49e2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\events">
-      <UniqueIdentifier>{90db5c22-8529-457e-b171-c7215a69850a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\file">
-      <UniqueIdentifier>{f8ae8ead-bf10-4f1c-be1b-cbaee54af72e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\filesystem">
-      <UniqueIdentifier>{d5daac90-19f1-4604-b696-b59718a38d1f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\filesystem\xbox360">
-      <UniqueIdentifier>{61a07f90-9036-4c99-a77c-3ffb6a7e5248}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\joystick">
-      <UniqueIdentifier>{0033320a-9366-4184-a9e4-4a0c91d8cba7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\libm">
-      <UniqueIdentifier>{acac0bc0-4013-4b4f-93c2-c83773c66ba2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\locale">
-      <UniqueIdentifier>{e6e97460-7438-49ca-9adf-fad3245fdeba}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\render">
-      <UniqueIdentifier>{d7f76cd2-23e0-4fdf-a216-067e20faac09}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\stdlib">
-      <UniqueIdentifier>{f4e1ff1d-85b5-4052-8878-365a5195bf0c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\thread">
-      <UniqueIdentifier>{2d33b97b-4f57-4911-941e-8499bd4c8355}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\video">
-      <UniqueIdentifier>{15866d28-3a2f-4d65-a9b7-7a77fd30f763}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\timer">
-      <UniqueIdentifier>{3bc2a15f-0647-4063-bc48-9c062bd02d6d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\dynapi">
-      <UniqueIdentifier>{9491601c-ac4a-4b4b-8919-97091668c0c1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\power">
-      <UniqueIdentifier>{1d4a75ee-39c2-4068-b763-9b76676754b3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\sensor">
-      <UniqueIdentifier>{667f0c89-eb33-445c-a31b-af4774778ea9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\timer\xbox360">
-      <UniqueIdentifier>{e70071a7-a5bb-4f62-9cce-b913353c46fe}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\thread\xbox360">
-      <UniqueIdentifier>{7c84ac6d-ebd7-44c0-9c16-bd335045dd8c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\thread\generic">
-      <UniqueIdentifier>{29f699f2-d612-49c0-9baa-0dccd4640c7f}</UniqueIdentifier>
+      <UniqueIdentifier>{4af4b936-f98b-44ca-92c1-9cc679d059b9}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\audio\xaudio2">
-      <UniqueIdentifier>{9323aed6-72d8-4d52-a1c3-5f521a6e245b}</UniqueIdentifier>
+      <UniqueIdentifier>{f668399f-3429-4b54-a76c-99333fd7d705}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src\video\yuv2rgb">
-      <UniqueIdentifier>{dcb61c4e-e155-4675-8388-ced296429eea}</UniqueIdentifier>
+    <Filter Include="src\core">
+      <UniqueIdentifier>{9b7a4851-4cef-4125-a10c-a93a0c10d425}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\xbox360">
+      <UniqueIdentifier>{9a86368f-23f3-4232-ae7c-9e8625b04661}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\cpuinfo">
+      <UniqueIdentifier>{7e39d6ec-2662-413b-9863-3474e121616c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\dynapi">
+      <UniqueIdentifier>{b1a7acbc-8e3d-4897-9386-c7b0437bbb56}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\events">
+      <UniqueIdentifier>{8d983073-6091-45fb-ac0c-f79c5097bf70}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\file">
+      <UniqueIdentifier>{7809f633-aeff-4ad5-bd90-028e83cd0565}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\filesystem">
+      <UniqueIdentifier>{3535982d-22c9-4070-adb0-102fa72bd40e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\filesystem\xbox360">
+      <UniqueIdentifier>{37cefa1c-8e87-47dc-adf7-236196ab5651}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\haptic">
+      <UniqueIdentifier>{81b25230-5142-4aa2-9ba5-04268ab0e6ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\haptic\dummy">
+      <UniqueIdentifier>{061b74af-5bdd-42b4-840a-a5e65a7bc1a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\hidapi">
+      <UniqueIdentifier>{0af3d3d7-21a1-4cc2-99f6-1d5897cdc37f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\joystick">
+      <UniqueIdentifier>{7b558e82-eeab-434c-8dc0-976ba260e44f}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\joystick\xbox360">
-      <UniqueIdentifier>{d3fa6172-b767-4fcc-b990-b16b5a9977f7}</UniqueIdentifier>
+      <UniqueIdentifier>{bdaf06a7-d1fc-4a04-bbfe-f7fa6e45a314}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src\video\xbox360">
-      <UniqueIdentifier>{3900fdca-41c4-4def-a49b-b0ba70e70a15}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\render\software">
-      <UniqueIdentifier>{8f5a0e92-cdd7-4005-a1ed-75e82a3822e5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\render\xbox360">
-      <UniqueIdentifier>{049b08c8-2f03-4d37-927a-67726aaee983}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\render\xbox360\shaders">
-      <UniqueIdentifier>{872a5798-7153-4092-8ff3-19c6e56a6fe4}</UniqueIdentifier>
+    <Filter Include="src\libm">
+      <UniqueIdentifier>{cdb410b3-de06-494c-a531-741c6bda7dae}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\loadso">
-      <UniqueIdentifier>{5c818da3-95f2-4762-9b3f-1d396fb919d5}</UniqueIdentifier>
+      <UniqueIdentifier>{d990403e-a52a-41c1-bf7e-78537d33009a}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\loadso\dummy">
-      <UniqueIdentifier>{fa365738-a358-4528-937b-cc6d88987071}</UniqueIdentifier>
+      <UniqueIdentifier>{68f2b5d1-1163-447b-a2a5-66b730e0a465}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\locale">
+      <UniqueIdentifier>{4051ae34-7c91-4839-8c6a-a7ef3aab0566}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\locale\dummy">
+      <UniqueIdentifier>{c3e43f79-bda0-49c6-aa06-42c56129c4ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\main">
+      <UniqueIdentifier>{eb904e5b-b7e4-42b9-a3c6-35af0236b747}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\main\dummy">
+      <UniqueIdentifier>{00c87bed-3909-419d-94a5-4a20e855e216}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\misc">
+      <UniqueIdentifier>{b456928e-35cc-434a-9640-5afadc05afad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\misc\dummy">
+      <UniqueIdentifier>{de9e1511-390c-4d3e-90c3-d8086dffcd77}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\power">
+      <UniqueIdentifier>{d77f139f-2afe-4a9d-b20e-acfd14db8895}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\render">
+      <UniqueIdentifier>{6778a65a-a14a-4e19-a820-ae10ff5701f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\render\software">
+      <UniqueIdentifier>{3b687c7a-3b32-430d-89c8-f9a1ed4205e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\render\xbox360">
+      <UniqueIdentifier>{350a6768-884d-4234-8c5a-4ff57c7881bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\render\xbox360\shaders">
+      <UniqueIdentifier>{cb6ff73d-193d-4e86-84f6-2c55c8e5e2ef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\sensor">
+      <UniqueIdentifier>{cbb5f66c-61ed-490a-900a-daad3cac25ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\sensor\dummy">
+      <UniqueIdentifier>{63b42903-61ac-4c34-a120-9aaab03019d0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\stdlib">
+      <UniqueIdentifier>{2d96afa8-2d72-4e98-bd4f-816ad3eda005}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\thread">
+      <UniqueIdentifier>{20bc02de-1a5f-4709-86cb-3132f1c47dfd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\thread\xbox360">
+      <UniqueIdentifier>{8f0b0fd0-41b5-4b77-9e85-1ec9025f93a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\thread\generic">
+      <UniqueIdentifier>{8e251f0c-6301-4d4a-af15-a6062b66ad90}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\timer">
+      <UniqueIdentifier>{eeb555ed-59cc-4436-afef-3ccfa3ec0b28}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\timer\xbox360">
+      <UniqueIdentifier>{4347aac5-3672-494c-966b-44f2dd74e73d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\video">
+      <UniqueIdentifier>{368973e6-fcbb-4687-bace-62b60e0f8e6c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\video\xbox360">
+      <UniqueIdentifier>{5707dd1e-3246-4e8c-ac0f-f433db7779fc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\video\yuv2rgb">
+      <UniqueIdentifier>{4941e50c-c24c-4fbf-ae9c-8b2142beb1bf}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -175,6 +202,9 @@
       <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="include\SDL_config_xbox.h">
+      <Filter>include</Filter>
+    </ClInclude>
+    <ClInclude Include="include\SDL_config_xbox_360_rxdk.h">
       <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="include\SDL_config_xbox_rxdk.h">
@@ -381,6 +411,42 @@
     <ClInclude Include="include\SDL_version.h">
       <Filter>include</Filter>
     </ClInclude>
+    <ClInclude Include="src\audio\SDL_audio_c.h">
+      <Filter>src\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="src\audio\SDL_audio_channel_converters.h">
+      <Filter>src\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="src\audio\SDL_audio_resampler_filter.h">
+      <Filter>src\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="src\audio\SDL_audiodev_c.h">
+      <Filter>src\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="src\audio\SDL_sysaudio.h">
+      <Filter>src\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="src\audio\SDL_wave.h">
+      <Filter>src\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="src\audio\xaudio2\SDL_xaudio2.h">
+      <Filter>src\audio\xaudio2</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\xbox360\SDL_xbox360.h">
+      <Filter>src\core\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\xbox360\SDL_xinput.h">
+      <Filter>src\core\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\xbox360\SDL_directx.h">
+      <Filter>src\core\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\SDL_list.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\SDL_log_c.h">
+      <Filter>src</Filter>
+    </ClInclude>
     <ClInclude Include="src\SDL_utils_c.h">
       <Filter>src</Filter>
     </ClInclude>
@@ -399,38 +465,17 @@
     <ClInclude Include="src\SDL_internal.h">
       <Filter>src</Filter>
     </ClInclude>
-    <ClInclude Include="src\SDL_list.h">
-      <Filter>src</Filter>
+    <ClInclude Include="src\dynapi\SDL_dynapi.h">
+      <Filter>src\dynapi</Filter>
     </ClInclude>
-    <ClInclude Include="src\SDL_log_c.h">
-      <Filter>src</Filter>
+    <ClInclude Include="src\dynapi\SDL_dynapi_overrides.h">
+      <Filter>src\dynapi</Filter>
     </ClInclude>
-    <ClInclude Include="src\audio\SDL_wave.h">
-      <Filter>src\audio</Filter>
+    <ClInclude Include="src\dynapi\SDL_dynapi_procs.h">
+      <Filter>src\dynapi</Filter>
     </ClInclude>
-    <ClInclude Include="src\audio\SDL_audio_c.h">
-      <Filter>src\audio</Filter>
-    </ClInclude>
-    <ClInclude Include="src\audio\SDL_audio_channel_converters.h">
-      <Filter>src\audio</Filter>
-    </ClInclude>
-    <ClInclude Include="src\audio\SDL_audio_resampler_filter.h">
-      <Filter>src\audio</Filter>
-    </ClInclude>
-    <ClInclude Include="src\audio\SDL_audiodev_c.h">
-      <Filter>src\audio</Filter>
-    </ClInclude>
-    <ClInclude Include="src\audio\SDL_sysaudio.h">
-      <Filter>src\audio</Filter>
-    </ClInclude>
-    <ClInclude Include="include\SDL_config_xbox_360.h">
-      <Filter>include</Filter>
-    </ClInclude>
-    <ClInclude Include="src\core\xbox360\SDL_directx.h">
-      <Filter>src\core\xbox360</Filter>
-    </ClInclude>
-    <ClInclude Include="src\core\xbox360\SDL_xbox360.h">
-      <Filter>src\core\xbox360</Filter>
+    <ClInclude Include="src\events\SDL_windowevents_c.h">
+      <Filter>src\events</Filter>
     </ClInclude>
     <ClInclude Include="src\events\blank_cursor.h">
       <Filter>src\events</Filter>
@@ -486,11 +531,47 @@
     <ClInclude Include="src\events\SDL_touch_c.h">
       <Filter>src\events</Filter>
     </ClInclude>
-    <ClInclude Include="src\events\SDL_windowevents_c.h">
-      <Filter>src\events</Filter>
+    <ClInclude Include="src\haptic\SDL_haptic_c.h">
+      <Filter>src\haptic</Filter>
     </ClInclude>
-    <ClInclude Include="src\core\xbox360\SDL_xinput.h">
-      <Filter>src\core\xbox360</Filter>
+    <ClInclude Include="src\haptic\SDL_syshaptic.h">
+      <Filter>src\haptic</Filter>
+    </ClInclude>
+    <ClInclude Include="src\hidapi\SDL_hidapi_c.h">
+      <Filter>src\hidapi</Filter>
+    </ClInclude>
+    <ClInclude Include="src\joystick\usb_ids.h">
+      <Filter>src\joystick</Filter>
+    </ClInclude>
+    <ClInclude Include="src\joystick\controller_list.h">
+      <Filter>src\joystick</Filter>
+    </ClInclude>
+    <ClInclude Include="src\joystick\controller_type.h">
+      <Filter>src\joystick</Filter>
+    </ClInclude>
+    <ClInclude Include="src\joystick\SDL_gamecontrollerdb.h">
+      <Filter>src\joystick</Filter>
+    </ClInclude>
+    <ClInclude Include="src\joystick\SDL_joystick_c.h">
+      <Filter>src\joystick</Filter>
+    </ClInclude>
+    <ClInclude Include="src\joystick\SDL_steam_virtual_gamepad.h">
+      <Filter>src\joystick</Filter>
+    </ClInclude>
+    <ClInclude Include="src\joystick\SDL_sysjoystick.h">
+      <Filter>src\joystick</Filter>
+    </ClInclude>
+    <ClInclude Include="src\joystick\xbox360\SDL_windowsjoystick_c.h">
+      <Filter>src\joystick\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\joystick\xbox360\SDL_xinputjoystick_c.h">
+      <Filter>src\joystick\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\joystick\xbox360\SDL_dinputjoystick_c.h">
+      <Filter>src\joystick\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\joystick\xbox360\SDL_rawinputjoystick_c.h">
+      <Filter>src\joystick\xbox360</Filter>
     </ClInclude>
     <ClInclude Include="src\libm\math_libm.h">
       <Filter>src\libm</Filter>
@@ -501,20 +582,62 @@
     <ClInclude Include="src\locale\SDL_syslocale.h">
       <Filter>src\locale</Filter>
     </ClInclude>
-    <ClInclude Include="src\stdlib\SDL_vacopy.h">
-      <Filter>src\stdlib</Filter>
-    </ClInclude>
-    <ClInclude Include="src\dynapi\SDL_dynapi.h">
-      <Filter>src\dynapi</Filter>
-    </ClInclude>
-    <ClInclude Include="src\dynapi\SDL_dynapi_overrides.h">
-      <Filter>src\dynapi</Filter>
-    </ClInclude>
-    <ClInclude Include="src\dynapi\SDL_dynapi_procs.h">
-      <Filter>src\dynapi</Filter>
-    </ClInclude>
     <ClInclude Include="src\power\SDL_syspower.h">
       <Filter>src\power</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\SDL_d3dmath.h">
+      <Filter>src\render</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\SDL_sysrender.h">
+      <Filter>src\render</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\SDL_yuv_sw_c.h">
+      <Filter>src\render</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\software\SDL_drawpoint.h">
+      <Filter>src\render\software</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\software\SDL_render_sw_c.h">
+      <Filter>src\render\software</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\software\SDL_rotate.h">
+      <Filter>src\render\software</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\software\SDL_blendfillrect.h">
+      <Filter>src\render\software</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\software\SDL_blendline.h">
+      <Filter>src\render\software</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\software\SDL_blendpoint.h">
+      <Filter>src\render\software</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\software\SDL_draw.h">
+      <Filter>src\render\software</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\software\SDL_drawline.h">
+      <Filter>src\render\software</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\xbox360\gl_shaders360.h">
+      <Filter>src\render\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\software\SDL_triangle.h">
+      <Filter>src\render\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\xbox360\SDL_shaders_d3d.h">
+      <Filter>src\render\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\xbox360\shaders\VsMain.h">
+      <Filter>src\render\xbox360\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\xbox360\shaders\PsReplace.h">
+      <Filter>src\render\xbox360\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\xbox360\shaders\PsModulate.h">
+      <Filter>src\render\xbox360\shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\xbox360\shaders\PsColorOnly.h">
+      <Filter>src\render\xbox360\shaders</Filter>
     </ClInclude>
     <ClInclude Include="src\sensor\SDL_sensor_c.h">
       <Filter>src\sensor</Filter>
@@ -522,8 +645,17 @@
     <ClInclude Include="src\sensor\SDL_syssensor.h">
       <Filter>src\sensor</Filter>
     </ClInclude>
-    <ClInclude Include="src\timer\SDL_timer_c.h">
-      <Filter>src\timer</Filter>
+    <ClInclude Include="src\sensor\dummy\SDL_dummysensor.h">
+      <Filter>src\sensor\dummy</Filter>
+    </ClInclude>
+    <ClInclude Include="src\stdlib\SDL_vacopy.h">
+      <Filter>src\stdlib</Filter>
+    </ClInclude>
+    <ClInclude Include="src\thread\SDL_systhread.h">
+      <Filter>src\thread</Filter>
+    </ClInclude>
+    <ClInclude Include="src\thread\SDL_thread_c.h">
+      <Filter>src\thread</Filter>
     </ClInclude>
     <ClInclude Include="src\thread\xbox360\SDL_sysmutex_c.h">
       <Filter>src\thread\xbox360</Filter>
@@ -533,6 +665,18 @@
     </ClInclude>
     <ClInclude Include="src\thread\generic\SDL_syscond_c.h">
       <Filter>src\thread\generic</Filter>
+    </ClInclude>
+    <ClInclude Include="src\timer\SDL_timer_c.h">
+      <Filter>src\timer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\video\xbox360\SDL_xbox360window.h">
+      <Filter>src\video\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\video\xbox360\SDL_xbox360video.h">
+      <Filter>src\video\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\video\SDL_yuv_c.h">
+      <Filter>src\video</Filter>
     </ClInclude>
     <ClInclude Include="src\video\SDL_blit.h">
       <Filter>src\video</Filter>
@@ -570,27 +714,6 @@
     <ClInclude Include="src\video\SDL_vulkan_internal.h">
       <Filter>src\video</Filter>
     </ClInclude>
-    <ClInclude Include="src\video\SDL_yuv_c.h">
-      <Filter>src\video</Filter>
-    </ClInclude>
-    <ClInclude Include="src\audio\xaudio2\SDL_xaudio2.h">
-      <Filter>src\audio\xaudio2</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\SDL_d3dmath.h">
-      <Filter>src\render</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\SDL_sysrender.h">
-      <Filter>src\render</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\SDL_yuv_sw_c.h">
-      <Filter>src\render</Filter>
-    </ClInclude>
-    <ClInclude Include="src\video\yuv2rgb\yuv_rgb.h">
-      <Filter>src\video\yuv2rgb</Filter>
-    </ClInclude>
-    <ClInclude Include="src\video\yuv2rgb\yuv_rgb_common.h">
-      <Filter>src\video\yuv2rgb</Filter>
-    </ClInclude>
     <ClInclude Include="src\video\yuv2rgb\yuv_rgb_internal.h">
       <Filter>src\video\yuv2rgb</Filter>
     </ClInclude>
@@ -612,98 +735,11 @@
     <ClInclude Include="src\video\yuv2rgb\yuv_rgb_std_func.h">
       <Filter>src\video\yuv2rgb</Filter>
     </ClInclude>
-    <ClInclude Include="src\joystick\controller_list.h">
-      <Filter>src\joystick</Filter>
+    <ClInclude Include="src\video\yuv2rgb\yuv_rgb.h">
+      <Filter>src\video\yuv2rgb</Filter>
     </ClInclude>
-    <ClInclude Include="src\joystick\controller_type.h">
-      <Filter>src\joystick</Filter>
-    </ClInclude>
-    <ClInclude Include="src\joystick\SDL_gamecontrollerdb.h">
-      <Filter>src\joystick</Filter>
-    </ClInclude>
-    <ClInclude Include="src\joystick\SDL_joystick_c.h">
-      <Filter>src\joystick</Filter>
-    </ClInclude>
-    <ClInclude Include="src\joystick\SDL_steam_virtual_gamepad.h">
-      <Filter>src\joystick</Filter>
-    </ClInclude>
-    <ClInclude Include="src\joystick\SDL_sysjoystick.h">
-      <Filter>src\joystick</Filter>
-    </ClInclude>
-    <ClInclude Include="src\joystick\usb_ids.h">
-      <Filter>src\joystick</Filter>
-    </ClInclude>
-    <ClInclude Include="src\thread\SDL_systhread.h">
-      <Filter>src\thread</Filter>
-    </ClInclude>
-    <ClInclude Include="src\thread\SDL_thread_c.h">
-      <Filter>src\thread</Filter>
-    </ClInclude>
-    <ClInclude Include="src\joystick\xbox360\SDL_dinputjoystick_c.h">
-      <Filter>src\joystick\xbox360</Filter>
-    </ClInclude>
-    <ClInclude Include="src\joystick\xbox360\SDL_rawinputjoystick_c.h">
-      <Filter>src\joystick\xbox360</Filter>
-    </ClInclude>
-    <ClInclude Include="src\joystick\xbox360\SDL_windowsjoystick_c.h">
-      <Filter>src\joystick\xbox360</Filter>
-    </ClInclude>
-    <ClInclude Include="src\joystick\xbox360\SDL_xinputjoystick_c.h">
-      <Filter>src\joystick\xbox360</Filter>
-    </ClInclude>
-    <ClInclude Include="src\video\xbox360\SDL_xbox360window.h">
-      <Filter>src\video\xbox360</Filter>
-    </ClInclude>
-    <ClInclude Include="src\video\xbox360\SDL_xbox360video.h">
-      <Filter>src\video\xbox360</Filter>
-    </ClInclude>
-    <ClInclude Include="src\video\xbox360\SDL_xbox360events.h">
-      <Filter>src\video\xbox360</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\software\SDL_blendfillrect.h">
-      <Filter>src\render\software</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\software\SDL_blendline.h">
-      <Filter>src\render\software</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\software\SDL_blendpoint.h">
-      <Filter>src\render\software</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\software\SDL_draw.h">
-      <Filter>src\render\software</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\software\SDL_drawline.h">
-      <Filter>src\render\software</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\software\SDL_drawpoint.h">
-      <Filter>src\render\software</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\software\SDL_render_sw_c.h">
-      <Filter>src\render\software</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\software\SDL_rotate.h">
-      <Filter>src\render\software</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\software\SDL_triangle.h">
-      <Filter>src\render\software</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\xbox360\SDL_shaders_d3d.h">
-      <Filter>src\render\xbox360</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\xbox360\gl_shaders360.h">
-      <Filter>src\render\xbox360</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\xbox360\shaders\PsModulate.h">
-      <Filter>src\render\xbox360\shaders</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\xbox360\shaders\PsReplace.h">
-      <Filter>src\render\xbox360\shaders</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\xbox360\shaders\VsMain.h">
-      <Filter>src\render\xbox360\shaders</Filter>
-    </ClInclude>
-    <ClInclude Include="src\render\xbox360\shaders\PsColorOnly.h">
-      <Filter>src\render\xbox360\shaders</Filter>
+    <ClInclude Include="src\video\yuv2rgb\yuv_rgb_common.h">
+      <Filter>src\video\yuv2rgb</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -716,6 +752,18 @@
     <None Include="include\SDL_revision.h.cmake">
       <Filter>include</Filter>
     </None>
+    <None Include="src\dynapi\SDL2.exports">
+      <Filter>src\dynapi</Filter>
+    </None>
+    <None Include="src\dynapi\gendynapi.pl">
+      <Filter>src\dynapi</Filter>
+    </None>
+    <None Include="src\joystick\sort_controllers.py">
+      <Filter>src\joystick</Filter>
+    </None>
+    <None Include="src\joystick\check_8bitdo.sh">
+      <Filter>src\joystick</Filter>
+    </None>
     <None Include="src\video\sdlgenblit.pl">
       <Filter>src\video</Filter>
     </None>
@@ -725,38 +773,8 @@
     <None Include="src\video\yuv2rgb\README.md">
       <Filter>src\video\yuv2rgb</Filter>
     </None>
-    <None Include="src\joystick\sort_controllers.py">
-      <Filter>src\joystick</Filter>
-    </None>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\SDL_utils.c">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SDL.c">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SDL_assert.c">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SDL_dataqueue.c">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SDL_error.c">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SDL_guid.c">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SDL_hints.c">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SDL_list.c">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SDL_log.c">
-      <Filter>src</Filter>
-    </ClCompile>
     <ClCompile Include="src\atomic\SDL_atomic.c">
       <Filter>src\atomic</Filter>
     </ClCompile>
@@ -781,11 +799,50 @@
     <ClCompile Include="src\audio\SDL_wave.c">
       <Filter>src\audio</Filter>
     </ClCompile>
-    <ClCompile Include="src\cpuinfo\SDL_cpuinfo.c">
-      <Filter>src\cpuinfo</Filter>
+    <ClCompile Include="src\audio\xaudio2\SDL_xaudio2.c">
+      <Filter>src\audio\xaudio2</Filter>
     </ClCompile>
     <ClCompile Include="src\core\xbox360\SDL_xbox360.c">
       <Filter>src\core\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\xbox360\SDL_xinput.c">
+      <Filter>src\core\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\cpuinfo\SDL_cpuinfo.c">
+      <Filter>src\cpuinfo</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SDL_log.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SDL_utils.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SDL.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SDL_assert.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SDL_dataqueue.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SDL_error.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SDL_guid.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SDL_hints.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SDL_list.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\dynapi\SDL_dynapi.c">
+      <Filter>src\dynapi</Filter>
+    </ClCompile>
+    <ClCompile Include="src\events\SDL_windowevents.c">
+      <Filter>src\events</Filter>
     </ClCompile>
     <ClCompile Include="src\events\imKStoUCS.c">
       <Filter>src\events</Filter>
@@ -823,44 +880,50 @@
     <ClCompile Include="src\events\SDL_touch.c">
       <Filter>src\events</Filter>
     </ClCompile>
-    <ClCompile Include="src\events\SDL_windowevents.c">
-      <Filter>src\events</Filter>
-    </ClCompile>
     <ClCompile Include="src\file\SDL_rwops.c">
       <Filter>src\file</Filter>
     </ClCompile>
     <ClCompile Include="src\filesystem\xbox360\SDL_sysfilesystem.c">
       <Filter>src\filesystem\xbox360</Filter>
     </ClCompile>
-    <ClCompile Include="src\core\xbox360\SDL_xinput.c">
-      <Filter>src\core\xbox360</Filter>
+    <ClCompile Include="src\haptic\SDL_haptic.c">
+      <Filter>src\haptic</Filter>
     </ClCompile>
-    <ClCompile Include="src\libm\s_tan.c">
-      <Filter>src\libm</Filter>
+    <ClCompile Include="src\haptic\dummy\SDL_syshaptic.c">
+      <Filter>src\haptic\dummy</Filter>
     </ClCompile>
-    <ClCompile Include="src\libm\e_atan2.c">
-      <Filter>src\libm</Filter>
+    <ClCompile Include="src\hidapi\SDL_hidapi.c">
+      <Filter>src\hidapi</Filter>
     </ClCompile>
-    <ClCompile Include="src\libm\e_exp.c">
-      <Filter>src\libm</Filter>
+    <ClCompile Include="src\joystick\controller_type.c">
+      <Filter>src\joystick</Filter>
     </ClCompile>
-    <ClCompile Include="src\libm\e_fmod.c">
-      <Filter>src\libm</Filter>
+    <ClCompile Include="src\joystick\SDL_gamecontroller.c">
+      <Filter>src\joystick</Filter>
     </ClCompile>
-    <ClCompile Include="src\libm\e_log.c">
-      <Filter>src\libm</Filter>
+    <ClCompile Include="src\joystick\SDL_joystick.c">
+      <Filter>src\joystick</Filter>
     </ClCompile>
-    <ClCompile Include="src\libm\e_log10.c">
-      <Filter>src\libm</Filter>
+    <ClCompile Include="src\joystick\SDL_steam_virtual_gamepad.c">
+      <Filter>src\joystick</Filter>
     </ClCompile>
-    <ClCompile Include="src\libm\e_pow.c">
-      <Filter>src\libm</Filter>
+    <ClCompile Include="src\joystick\SDL_steam_virtual_gamepad_dummy.c">
+      <Filter>src\joystick</Filter>
     </ClCompile>
-    <ClCompile Include="src\libm\e_rem_pio2.c">
-      <Filter>src\libm</Filter>
+    <ClCompile Include="src\joystick\xbox360\SDL_windowsjoystick.c">
+      <Filter>src\joystick\xbox360</Filter>
     </ClCompile>
-    <ClCompile Include="src\libm\e_sqrt.c">
-      <Filter>src\libm</Filter>
+    <ClCompile Include="src\joystick\xbox360\SDL_xinputjoystick.c">
+      <Filter>src\joystick\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\joystick\xbox360\SDL_dinputjoystick.c">
+      <Filter>src\joystick\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\joystick\xbox360\SDL_rawinputjoystick.c">
+      <Filter>src\joystick\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\joystick\xbox360\SDL_windows_gaming_input.c">
+      <Filter>src\joystick\xbox360</Filter>
     </ClCompile>
     <ClCompile Include="src\libm\k_cos.c">
       <Filter>src\libm</Filter>
@@ -895,14 +958,98 @@
     <ClCompile Include="src\libm\s_sin.c">
       <Filter>src\libm</Filter>
     </ClCompile>
+    <ClCompile Include="src\libm\s_tan.c">
+      <Filter>src\libm</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libm\e_atan2.c">
+      <Filter>src\libm</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libm\e_exp.c">
+      <Filter>src\libm</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libm\e_fmod.c">
+      <Filter>src\libm</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libm\e_log.c">
+      <Filter>src\libm</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libm\e_log10.c">
+      <Filter>src\libm</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libm\e_pow.c">
+      <Filter>src\libm</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libm\e_rem_pio2.c">
+      <Filter>src\libm</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libm\e_sqrt.c">
+      <Filter>src\libm</Filter>
+    </ClCompile>
+    <ClCompile Include="src\loadso\dummy\SDL_sysloadso.c">
+      <Filter>src\loadso\dummy</Filter>
+    </ClCompile>
     <ClCompile Include="src\locale\SDL_locale.c">
       <Filter>src\locale</Filter>
     </ClCompile>
-    <ClCompile Include="src\stdlib\SDL_crc16.c">
-      <Filter>src\stdlib</Filter>
+    <ClCompile Include="src\locale\dummy\SDL_syslocale.c">
+      <Filter>src\locale\dummy</Filter>
     </ClCompile>
-    <ClCompile Include="src\stdlib\SDL_crc32.c">
-      <Filter>src\stdlib</Filter>
+    <ClCompile Include="src\main\dummy\SDL_dummy_main.c">
+      <Filter>src\main\dummy</Filter>
+    </ClCompile>
+    <ClCompile Include="src\misc\dummy\SDL_sysurl.c">
+      <Filter>src\misc\dummy</Filter>
+    </ClCompile>
+    <ClCompile Include="src\power\SDL_power.c">
+      <Filter>src\power</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\SDL_d3dmath.c">
+      <Filter>src\render</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\SDL_render.c">
+      <Filter>src\render</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\SDL_yuv_sw.c">
+      <Filter>src\render</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\software\SDL_drawpoint.c">
+      <Filter>src\render\software</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\software\SDL_render_sw.c">
+      <Filter>src\render\software</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\software\SDL_rotate.c">
+      <Filter>src\render\software</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\software\SDL_triangle.c">
+      <Filter>src\render\software</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\software\SDL_blendfillrect.c">
+      <Filter>src\render\software</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\software\SDL_blendline.c">
+      <Filter>src\render\software</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\software\SDL_blendpoint.c">
+      <Filter>src\render\software</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\software\SDL_drawline.c">
+      <Filter>src\render\software</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\xbox360\gl_shaders360.cpp">
+      <Filter>src\render\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\xbox360\SDL_shaders_d3d.c">
+      <Filter>src\render\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\xbox360\SDL_render_d3d.c">
+      <Filter>src\render\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sensor\SDL_sensor.c">
+      <Filter>src\sensor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sensor\dummy\SDL_dummysensor.c">
+      <Filter>src\sensor\dummy</Filter>
     </ClCompile>
     <ClCompile Include="src\stdlib\SDL_getenv.c">
       <Filter>src\stdlib</Filter>
@@ -928,20 +1075,14 @@
     <ClCompile Include="src\stdlib\SDL_strtokr.c">
       <Filter>src\stdlib</Filter>
     </ClCompile>
-    <ClCompile Include="src\dynapi\SDL_dynapi.c">
-      <Filter>src\dynapi</Filter>
+    <ClCompile Include="src\stdlib\SDL_crc16.c">
+      <Filter>src\stdlib</Filter>
     </ClCompile>
-    <ClCompile Include="src\power\SDL_power.c">
-      <Filter>src\power</Filter>
+    <ClCompile Include="src\stdlib\SDL_crc32.c">
+      <Filter>src\stdlib</Filter>
     </ClCompile>
-    <ClCompile Include="src\sensor\SDL_sensor.c">
-      <Filter>src\sensor</Filter>
-    </ClCompile>
-    <ClCompile Include="src\timer\SDL_timer.c">
-      <Filter>src\timer</Filter>
-    </ClCompile>
-    <ClCompile Include="src\timer\xbox360\SDL_systimer.c">
-      <Filter>src\timer\xbox360</Filter>
+    <ClCompile Include="src\thread\SDL_thread.c">
+      <Filter>src\thread</Filter>
     </ClCompile>
     <ClCompile Include="src\thread\xbox360\SDL_syscond_cv.c">
       <Filter>src\thread\xbox360</Filter>
@@ -960,6 +1101,18 @@
     </ClCompile>
     <ClCompile Include="src\thread\generic\SDL_syscond.c">
       <Filter>src\thread\generic</Filter>
+    </ClCompile>
+    <ClCompile Include="src\timer\xbox360\SDL_systimer.c">
+      <Filter>src\timer\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\timer\SDL_timer.c">
+      <Filter>src\timer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\video\xbox360\SDL_xbox360window.c">
+      <Filter>src\video\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\video\xbox360\SDL_xbox360video.c">
+      <Filter>src\video\xbox360</Filter>
     </ClCompile>
     <ClCompile Include="src\video\SDL_blit.c">
       <Filter>src\video</Filter>
@@ -1024,18 +1177,6 @@
     <ClCompile Include="src\video\SDL_yuv.c">
       <Filter>src\video</Filter>
     </ClCompile>
-    <ClCompile Include="src\audio\xaudio2\SDL_xaudio2.c">
-      <Filter>src\audio\xaudio2</Filter>
-    </ClCompile>
-    <ClCompile Include="src\render\SDL_d3dmath.c">
-      <Filter>src\render</Filter>
-    </ClCompile>
-    <ClCompile Include="src\render\SDL_render.c">
-      <Filter>src\render</Filter>
-    </ClCompile>
-    <ClCompile Include="src\render\SDL_yuv_sw.c">
-      <Filter>src\render</Filter>
-    </ClCompile>
     <ClCompile Include="src\video\yuv2rgb\yuv_rgb_lsx.c">
       <Filter>src\video\yuv2rgb</Filter>
     </ClCompile>
@@ -1044,84 +1185,6 @@
     </ClCompile>
     <ClCompile Include="src\video\yuv2rgb\yuv_rgb_std.c">
       <Filter>src\video\yuv2rgb</Filter>
-    </ClCompile>
-    <ClCompile Include="src\joystick\controller_type.c">
-      <Filter>src\joystick</Filter>
-    </ClCompile>
-    <ClCompile Include="src\joystick\SDL_gamecontroller.c">
-      <Filter>src\joystick</Filter>
-    </ClCompile>
-    <ClCompile Include="src\joystick\SDL_joystick.c">
-      <Filter>src\joystick</Filter>
-    </ClCompile>
-    <ClCompile Include="src\joystick\SDL_steam_virtual_gamepad.c">
-      <Filter>src\joystick</Filter>
-    </ClCompile>
-    <ClCompile Include="src\joystick\SDL_steam_virtual_gamepad_dummy.c">
-      <Filter>src\joystick</Filter>
-    </ClCompile>
-    <ClCompile Include="src\thread\SDL_thread.c">
-      <Filter>src\thread</Filter>
-    </ClCompile>
-    <ClCompile Include="src\joystick\xbox360\SDL_dinputjoystick.c">
-      <Filter>src\joystick\xbox360</Filter>
-    </ClCompile>
-    <ClCompile Include="src\joystick\xbox360\SDL_rawinputjoystick.c">
-      <Filter>src\joystick\xbox360</Filter>
-    </ClCompile>
-    <ClCompile Include="src\joystick\xbox360\SDL_windows_gaming_input.c">
-      <Filter>src\joystick\xbox360</Filter>
-    </ClCompile>
-    <ClCompile Include="src\joystick\xbox360\SDL_windowsjoystick.c">
-      <Filter>src\joystick\xbox360</Filter>
-    </ClCompile>
-    <ClCompile Include="src\joystick\xbox360\SDL_xinputjoystick.c">
-      <Filter>src\joystick\xbox360</Filter>
-    </ClCompile>
-    <ClCompile Include="src\video\xbox360\SDL_xbox360window.c">
-      <Filter>src\video\xbox360</Filter>
-    </ClCompile>
-    <ClCompile Include="src\video\xbox360\SDL_xbox360video.c">
-      <Filter>src\video\xbox360</Filter>
-    </ClCompile>
-    <ClCompile Include="src\video\xbox360\SDL_xbox360events.c">
-      <Filter>src\video\xbox360</Filter>
-    </ClCompile>
-    <ClCompile Include="src\render\software\SDL_blendfillrect.c">
-      <Filter>src\render\software</Filter>
-    </ClCompile>
-    <ClCompile Include="src\render\software\SDL_blendline.c">
-      <Filter>src\render\software</Filter>
-    </ClCompile>
-    <ClCompile Include="src\render\software\SDL_blendpoint.c">
-      <Filter>src\render\software</Filter>
-    </ClCompile>
-    <ClCompile Include="src\render\software\SDL_drawline.c">
-      <Filter>src\render\software</Filter>
-    </ClCompile>
-    <ClCompile Include="src\render\software\SDL_drawpoint.c">
-      <Filter>src\render\software</Filter>
-    </ClCompile>
-    <ClCompile Include="src\render\software\SDL_render_sw.c">
-      <Filter>src\render\software</Filter>
-    </ClCompile>
-    <ClCompile Include="src\render\software\SDL_rotate.c">
-      <Filter>src\render\software</Filter>
-    </ClCompile>
-    <ClCompile Include="src\render\software\SDL_triangle.c">
-      <Filter>src\render\software</Filter>
-    </ClCompile>
-    <ClCompile Include="src\render\xbox360\SDL_render_d3d.c">
-      <Filter>src\render\xbox360</Filter>
-    </ClCompile>
-    <ClCompile Include="src\render\xbox360\SDL_shaders_d3d.c">
-      <Filter>src\render\xbox360</Filter>
-    </ClCompile>
-    <ClCompile Include="src\render\xbox360\gl_shaders360.cpp">
-      <Filter>src\render\xbox360</Filter>
-    </ClCompile>
-    <ClCompile Include="src\loadso\dummy\SDL_sysloadso.c">
-      <Filter>src\loadso\dummy</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

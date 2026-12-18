@@ -109,6 +109,9 @@ SDL_NORETURN void SDL_ExitProcess(int exitcode)
     for (;;) {
         Sleep(INFINITE);
     }
+#elif defined(__XBOX_360__)
+    /* Launch main dashboard; ignore exitcode. */
+    XLaunchNewImage("", 0);
 #elif defined(__EMSCRIPTEN__)
     emscripten_cancel_main_loop();   /* this should "kill" the app. */
     emscripten_force_exit(exitcode); /* this should "kill" the app. */

@@ -120,7 +120,7 @@ int  SDLNet_Init(void)
         WORD version_wanted = MAKEWORD(1,1);
         WSADATA wsaData;
 
-#ifdef __XBOX__
+#if defined(__XBOX__) || defined(__XBOX_360__)
         XNetStartupParams xnsp;
         int err;
         SDL_memset(&xnsp, 0, sizeof(xnsp));

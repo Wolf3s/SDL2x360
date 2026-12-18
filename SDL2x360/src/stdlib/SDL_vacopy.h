@@ -24,7 +24,7 @@
 #undef va_copy
 #define va_copy(dst, src) dst = src
 
-#elif (defined(_MSC_VER) && _MSC_VER <= 1800) || defined(__XBOX__)
+#elif (defined(_MSC_VER) && _MSC_VER <= 1800) || defined(__XBOX__) || defined(__XBOX_360__)
 /* Visual Studio 2013 tries to link with _vacopy in the C runtime. Newer versions do an inline assignment */
 #undef va_copy
 #define va_copy(dst, src) dst = src

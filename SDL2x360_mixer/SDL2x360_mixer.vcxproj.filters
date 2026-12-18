@@ -30,25 +30,16 @@
     <ClInclude Include="source\utils.h">
       <Filter>source</Filter>
     </ClInclude>
-    <ClInclude Include="source\codecs\load_aiff.h">
-      <Filter>source\codecs</Filter>
-    </ClInclude>
-    <ClInclude Include="source\codecs\load_voc.h">
-      <Filter>source\codecs</Filter>
-    </ClInclude>
-    <ClInclude Include="source\codecs\mp3utils.h">
-      <Filter>source\codecs</Filter>
-    </ClInclude>
-    <ClInclude Include="source\codecs\music_cmd.h">
-      <Filter>source\codecs</Filter>
-    </ClInclude>
-    <ClInclude Include="source\codecs\music_flac.h">
-      <Filter>source\codecs</Filter>
-    </ClInclude>
-    <ClInclude Include="source\codecs\music_gme.h">
+    <ClInclude Include="source\codecs\music_minimp3.h">
       <Filter>source\codecs</Filter>
     </ClInclude>
     <ClInclude Include="source\codecs\music_modplug.h">
+      <Filter>source\codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="source\codecs\music_mpg123.h">
+      <Filter>source\codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="source\codecs\music_nativemidi.h">
       <Filter>source\codecs</Filter>
     </ClInclude>
     <ClInclude Include="source\codecs\music_ogg.h">
@@ -61,6 +52,36 @@
       <Filter>source\codecs</Filter>
     </ClInclude>
     <ClInclude Include="source\codecs\music_wav.h">
+      <Filter>source\codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="source\codecs\music_wavpack.h">
+      <Filter>source\codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="source\codecs\music_xmp.h">
+      <Filter>source\codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="source\codecs\load_aiff.h">
+      <Filter>source\codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="source\codecs\load_voc.h">
+      <Filter>source\codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="source\codecs\mp3utils.h">
+      <Filter>source\codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="source\codecs\music_cmd.h">
+      <Filter>source\codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="source\codecs\music_drflac.h">
+      <Filter>source\codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="source\codecs\music_flac.h">
+      <Filter>source\codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="source\codecs\music_fluidsynth.h">
+      <Filter>source\codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="source\codecs\music_gme.h">
       <Filter>source\codecs</Filter>
     </ClInclude>
     <ClInclude Include="source\codecs\timidity\instrum.h">
@@ -113,6 +134,36 @@
     <ClCompile Include="source\utils.c">
       <Filter>source</Filter>
     </ClCompile>
+    <ClCompile Include="source\codecs\music_modplug.c">
+      <Filter>source\codecs</Filter>
+    </ClCompile>
+    <ClCompile Include="source\codecs\music_mpg123.c">
+      <Filter>source\codecs</Filter>
+    </ClCompile>
+    <ClCompile Include="source\codecs\music_nativemidi.c">
+      <Filter>source\codecs</Filter>
+    </ClCompile>
+    <ClCompile Include="source\codecs\music_ogg.c">
+      <Filter>source\codecs</Filter>
+    </ClCompile>
+    <ClCompile Include="source\codecs\music_ogg_stb.c">
+      <Filter>source\codecs</Filter>
+    </ClCompile>
+    <ClCompile Include="source\codecs\music_opus.c">
+      <Filter>source\codecs</Filter>
+    </ClCompile>
+    <ClCompile Include="source\codecs\music_timidity.c">
+      <Filter>source\codecs</Filter>
+    </ClCompile>
+    <ClCompile Include="source\codecs\music_wav.c">
+      <Filter>source\codecs</Filter>
+    </ClCompile>
+    <ClCompile Include="source\codecs\music_wavpack.c">
+      <Filter>source\codecs</Filter>
+    </ClCompile>
+    <ClCompile Include="source\codecs\music_xmp.c">
+      <Filter>source\codecs</Filter>
+    </ClCompile>
     <ClCompile Include="source\codecs\load_aiff.c">
       <Filter>source\codecs</Filter>
     </ClCompile>
@@ -125,25 +176,19 @@
     <ClCompile Include="source\codecs\music_cmd.c">
       <Filter>source\codecs</Filter>
     </ClCompile>
+    <ClCompile Include="source\codecs\music_drflac.c">
+      <Filter>source\codecs</Filter>
+    </ClCompile>
     <ClCompile Include="source\codecs\music_flac.c">
+      <Filter>source\codecs</Filter>
+    </ClCompile>
+    <ClCompile Include="source\codecs\music_fluidsynth.c">
       <Filter>source\codecs</Filter>
     </ClCompile>
     <ClCompile Include="source\codecs\music_gme.c">
       <Filter>source\codecs</Filter>
     </ClCompile>
-    <ClCompile Include="source\codecs\music_modplug.c">
-      <Filter>source\codecs</Filter>
-    </ClCompile>
-    <ClCompile Include="source\codecs\music_ogg.c">
-      <Filter>source\codecs</Filter>
-    </ClCompile>
-    <ClCompile Include="source\codecs\music_opus.c">
-      <Filter>source\codecs</Filter>
-    </ClCompile>
-    <ClCompile Include="source\codecs\music_timidity.c">
-      <Filter>source\codecs</Filter>
-    </ClCompile>
-    <ClCompile Include="source\codecs\music_wav.c">
+    <ClCompile Include="source\codecs\music_minimp3.c">
       <Filter>source\codecs</Filter>
     </ClCompile>
     <ClCompile Include="source\codecs\timidity\instrum.c">
@@ -175,6 +220,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="source\codecs\timidity\FAQ">
+      <Filter>source\codecs\timidity</Filter>
+    </None>
     <None Include="source\codecs\timidity\README">
       <Filter>source\codecs\timidity</Filter>
     </None>
@@ -188,9 +236,6 @@
       <Filter>source\codecs\timidity</Filter>
     </None>
     <None Include="source\codecs\timidity\COPYING">
-      <Filter>source\codecs\timidity</Filter>
-    </None>
-    <None Include="source\codecs\timidity\FAQ">
       <Filter>source\codecs\timidity</Filter>
     </None>
   </ItemGroup>

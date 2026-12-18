@@ -32,7 +32,7 @@
 #include "SDL_mutex.h"
 #include "SDL_log_c.h"
 
-#ifdef __XBOX__
+#if defined(__XBOX__) || defined(__XBOX_360__)
 #include <xtl.h>
 #endif
 

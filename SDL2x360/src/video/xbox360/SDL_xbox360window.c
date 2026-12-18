@@ -82,7 +82,6 @@ int XBOX_360_CreateWindow(_THIS, SDL_Window* window)
     window->flags |= SDL_WINDOW_INPUT_FOCUS | SDL_WINDOW_MOUSE_FOCUS;
     SDL_SetKeyboardFocus(window);
 
-    XBOX_360_PumpEvents(_this);
     return 0;
 }
 

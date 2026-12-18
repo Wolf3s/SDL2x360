@@ -12,9 +12,6 @@
     <ClInclude Include="include\SDL_image.h">
       <Filter>include</Filter>
     </ClInclude>
-    <ClInclude Include="src\tiny_jpeg.h">
-      <Filter>src</Filter>
-    </ClInclude>
     <ClInclude Include="src\miniz.h">
       <Filter>src</Filter>
     </ClInclude>
@@ -30,8 +27,17 @@
     <ClInclude Include="src\stb_image.h">
       <Filter>src</Filter>
     </ClInclude>
+    <ClInclude Include="src\tiny_jpeg.h">
+      <Filter>src</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\IMG_xv.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_xxx.c">
+      <Filter>src</Filter>
+    </ClCompile>
     <ClCompile Include="src\IMG.c">
       <Filter>src</Filter>
     </ClCompile>
@@ -65,6 +71,9 @@
     <ClCompile Include="src\IMG_qoi.c">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\IMG_stb.c">
+      <Filter>src</Filter>
+    </ClCompile>
     <ClCompile Include="src\IMG_svg.c">
       <Filter>src</Filter>
     </ClCompile>
@@ -77,22 +86,14 @@
     <ClCompile Include="src\IMG_webp.c">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\IMG_WIC.c">
+      <Filter>src</Filter>
+    </ClCompile>
     <ClCompile Include="src\IMG_xcf.c">
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="src\IMG_xpm.c">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="src\IMG_xv.c">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\IMG_xxx.c">
-      <Filter>src</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="src\IMG_ImageIO.m">
-      <Filter>src</Filter>
-    </None>
   </ItemGroup>
 </Project>

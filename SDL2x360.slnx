@@ -1,0 +1,12 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Xbox 360" />
+  </Configurations>
+  <Project Path="SDL2x360/SDL2x360.vcxproj" Id="9ab65ff7-a6ea-446f-9902-9bd0382b7573">
+    <Deploy />
+  </Project>
+  <Project Path="SDL2x360_image/SDL2x360_image.vcxproj" Id="300b6e0e-5514-4961-b9a8-7d0e39c3dfbc" />
+  <Project Path="SDL2x360_mixer/SDL2x360_mixer.vcxproj" Id="ff4e9d30-944c-4e46-b5d7-9980377bc9d5" />
+  <Project Path="SDL2x360_net/SDL2x360_net.vcxproj" Id="7e994b91-9447-4904-8148-74e967c14902" />
+  <Project Path="SDL2x360_ttf/SDL2x360_ttf.vcxproj" Id="9e6a59f9-4710-4edc-bb26-ae8a34fb2df9" />
+</Solution>

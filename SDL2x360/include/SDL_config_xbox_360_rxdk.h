@@ -58,13 +58,12 @@
 #define HAVE_LOG10 1
 #define HAVE_POW   1
 #define HAVE_SQRT  1
-#if !defined(_MSC_VER) || defined(_USE_MATH_DEFINES)
 #define HAVE_M_PI 1
-#endif
 
 #define HAVE_STDIO_H 1
 #define HAVE_LIMITS_H 1
 #define HAVE_STRING_H 1
+#define HAVE_MATH_H 1
 
 /* --- Disable dynamic loading on XDK --- */
 #define SDL_LOADSO_DISABLED 1

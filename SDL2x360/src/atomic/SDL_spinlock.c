@@ -97,7 +97,7 @@ SDL_bool SDL_AtomicTryLock(SDL_SpinLock *lock)
 #elif defined(_MSC_VER) && (defined(_M_ARM) || defined(_M_ARM64))
     return _InterlockedExchange_acq(lock, 1) == 0;
 
-#elif defined(_MSC_VER)
+#elif defined(_MSC_VER) || defined(__XBOX_360__)
     SDL_COMPILE_TIME_ASSERT(locksize, sizeof(*lock) == sizeof(long));
     return InterlockedExchange((long *)lock, 1) == 0;
 

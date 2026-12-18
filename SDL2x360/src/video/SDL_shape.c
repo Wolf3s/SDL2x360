@@ -61,6 +61,8 @@ SDL_bool SDL_IsShapedWindow(const SDL_Window *window)
     return (SDL_bool)(window->shaper != NULL);
 }
 
+
+#ifndef __XBOX_360__
 /* REQUIRES that bitmap point to a w-by-h bitmap with ppb pixels-per-byte. */
 void SDL_CalculateShapeBitmap(SDL_WindowShapeMode mode, SDL_Surface *shape, Uint8 *bitmap, Uint8 ppb)
 {
@@ -234,6 +236,7 @@ SDL_ShapeTree *SDL_CalculateShapeTree(SDL_WindowShapeMode mode, SDL_Surface *sha
     }
     return result;
 }
+#endif
 
 void SDL_TraverseShapeTree(SDL_ShapeTree *tree, SDL_TraversalFunction function, void *closure)
 {

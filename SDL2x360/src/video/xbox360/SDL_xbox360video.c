@@ -100,7 +100,7 @@ XBOX_360_CreateDevice(void)
     device->GetDisplayDPI = NULL;
     device->GetDisplayModes = XBOX_360_GetDisplayModes;
     device->SetDisplayMode = XBOX_360_SetDisplayMode;
-    device->PumpEvents = XBOX_360_PumpEvents;
+    device->PumpEvents = NULL;
     device->SuspendScreenSaver = XBOX_360_SuspendScreenSaver;
 
     /* Window management (only the ones we actually support on Xbox) */
@@ -167,14 +167,6 @@ XBOX_360_CreateDevice(void)
     device->SetClipboardText = NULL;
     device->GetClipboardText = NULL;
     device->HasClipboardText = NULL;
-
-#ifdef WIP // TODO:
-    /* On-screen keyboard (not currently supported on OG Xbox) */
-    device->HasScreenKeyboardSupport = XBOX_360_HasScreenKeyboardSupport;
-    device->ShowScreenKeyboard = XBOX_360_ShowScreenKeyboard;
-    device->HideScreenKeyboard = XBOX_360_HideScreenKeyboard;
-    device->IsScreenKeyboardShown = XBOX_360_IsScreenKeyboardShown;
-#endif
 
     device->free = XBOX_360_DeleteDevice;
     return device;

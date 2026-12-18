@@ -50,7 +50,7 @@
 #elif defined(__XBOX__)
 #include "SDL_config_xbox_rxdk.h"
 #elif defined(__XBOX_360__)
-#include "SDL_config_xbox_360.h"
+#include "SDL_config_xbox_360_rxdk.h"
 #else
 /* This is a minimal configuration just to get SDL running on new platforms. */
 #include "SDL_config_minimal.h"
