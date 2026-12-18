@@ -12,9 +12,6 @@ using [RXDK-libSDL2x with tracker support](https://github.com/Team-Resurgent/RXD
 - SDL2_image
 - SDL2_ttf
 
-# TODO:
-- Migrate to RXDK in Order to Fix bugs.
-
 # Copyright 
 2026 André "Wolf3s" Guilherme 
 
